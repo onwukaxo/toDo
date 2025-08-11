@@ -17,16 +17,38 @@ document.addEventListener('DOMContentLoaded', function() {
     themeToggle.textContent = "☀️";
   }
 
+  // Filter functionality
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  let currentFilter = 'all';
+
+  // Filter tasks based on current filter
+  function getFilteredTasks() {
+    switch (currentFilter) {
+      case 'active':
+        return tasks.filter(task => !task.completed);
+      case 'completed':
+        return tasks.filter(task => task.completed);
+      default:
+        return tasks;
+    }
+  }
+
 // Render tasks
   function renderTasks() {
     taskList.innerHTML = "";
-    if (tasks.length === 0) {
+    const filteredTasks = getFilteredTasks();
+    
+    if (filteredTasks.length === 0) {
       emptyMessage.style.display = "block";
+      emptyMessage.textContent = currentFilter === 'all' ? 
+        "No tasks yet. Add one above!" : 
+        `No ${currentFilter} tasks.`;
     } else {
       emptyMessage.style.display = "none";
     }
 
-    tasks.forEach((task, index) => {
+    filteredTasks.forEach((task) => {
+      const taskIndex = tasks.indexOf(task);
       const li = document.createElement("li");
       li.className = task.completed ? "completed" : "";
       li.innerHTML = `
@@ -39,14 +61,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
       // Complete task
       li.querySelector(".complete-btn").addEventListener("click", () => {
-        tasks[index].completed = !tasks[index].completed;
+        tasks[taskIndex].completed = !tasks[taskIndex].completed;
         saveTasks();
         renderTasks();
       });
 
       // Delete task
       li.querySelector(".delete-btn").addEventListener("click", () => {
-        tasks.splice(index, 1);
+        tasks.splice(taskIndex, 1);
         saveTasks();
         renderTasks();
       });
@@ -94,6 +116,32 @@ document.addEventListener('DOMContentLoaded', function() {
     } else {
       localStorage.setItem("theme", "light");
       themeToggle.textContent = "🌙";
+    }
+  });
+
+  // Filter button event listeners
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      filterButtons.forEach(btn => btn.classList.remove("active"));
+      button.classList.add("active");
+      currentFilter = button.dataset.filter;
+      renderTasks();
+    });
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener("keydown", (e) => {
+    // Delete key to clear completed tasks
+    if (e.key === "Delete" && e.ctrlKey) {
+      tasks = tasks.filter(task => !task.completed);
+      saveTasks();
+      renderTasks();
+    }
+    
+    // Escape to clear input
+    if (e.key === "Escape") {
+      taskInput.value = "";
+      taskInput.blur();
     }
   });
 
