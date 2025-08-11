@@ -1,16 +1,31 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>replit</title>
-  <link href="style.css" rel="stylesheet" type="text/css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List App</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
-  Hello world
-  <script src="script.js"></script>
-</body>
+  <div class="container">
+    <header>
+      <h1>Todo List</h1>
+      <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+    </header>
 
+    <main>
+      <div class="todo-input">
+        <input type="text" id="task-input" placeholder="Add a new task..." />
+        <button id="add-task">Add</button>
+      </div>
+
+      <ul id="task-list"></ul>
+      <p id="empty-message">No tasks yet. Add one above!</p>
+
+      <button id="clear-all" class="danger">Clear All</button>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
 </html>
