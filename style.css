@@ -21,13 +21,20 @@ body.dark {
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: 'Arial', sans-serif;
   background-color: var(--bg-color);
+  background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.05) 1px, transparent 0);
+  background-size: 20px 20px;
   color: var(--text-color);
   display: flex;
   justify-content: center;
   padding: 20px;
   transition: background 0.3s, color 0.3s;
+  min-height: 100vh;
+}
+
+body.dark {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
 }
 
 .container {
@@ -83,27 +90,51 @@ header h1 {
 
 ul {
   list-style: none;
-  margin-bottom: 15px;
+  margin-bottom: 20px;
+  padding: 10px 0;
 }
 
 li {
   background-color: var(--card-color);
-  padding: 10px;
-  border-radius: 6px;
+  padding: 15px;
+  border-radius: 2px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
-  transition: transform 0.2s, background 0.3s;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  transform: rotate(0deg);
+  transition: all 0.3s ease;
+  position: relative;
+  border-left: 4px solid var(--accent-color);
+}
+
+li:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+li:nth-child(odd) {
+  transform: rotate(-0.5deg);
+}
+
+li:nth-child(3n) {
+  transform: rotate(0.5deg);
 }
 
 li:hover {
-  transform: translateY(-2px);
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 li.completed {
   text-decoration: line-through;
-  color: gray;
+  opacity: 0.7;
+  transform: rotate(-2deg);
+  background-color: #f0f0f0;
+}
+
+body.dark li.completed {
+  background-color: #2d3748;
 }
 
 li button {
@@ -111,6 +142,18 @@ li button {
   border: none;
   font-size: 1rem;
   cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 3px;
+  transition: background 0.2s;
+  margin-left: 4px;
+}
+
+li button:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+body.dark li button:hover {
+  background: rgba(255, 255, 255, 0.1);
 }
 
 #empty-message {
