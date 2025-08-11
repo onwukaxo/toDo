@@ -64,14 +64,34 @@ header h1 {
   display: flex;
   gap: 10px;
   margin-bottom: 15px;
+  flex-wrap: wrap;
 }
 
-.todo-input input {
+.todo-input input[type="text"] {
   flex: 1;
+  min-width: 200px;
   padding: 10px;
   border: 1px solid #d1d5db;
   border-radius: 6px;
   outline: none;
+  background-color: var(--card-color);
+  color: var(--text-color);
+}
+
+.datetime-inputs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.datetime-inputs input {
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  outline: none;
+  background-color: var(--card-color);
+  color: var(--text-color);
+  font-size: 0.9rem;
 }
 
 .todo-input button {
@@ -157,8 +177,43 @@ li.completed {
   background-color: #f0f0f0;
 }
 
+li.overdue {
+  border-left-color: var(--danger-color);
+  background-color: #fef2f2;
+}
+
 body.dark li.completed {
   background-color: #2d3748;
+}
+
+body.dark li.overdue {
+  background-color: #3f1e1e;
+}
+
+.task-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.task-text {
+  font-weight: 500;
+}
+
+.due-date {
+  color: #6b7280;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+body.dark .due-date {
+  color: #9ca3af;
+}
+
+li.overdue .due-date {
+  color: var(--danger-color);
+  font-weight: 500;
 }
 
 li button {
@@ -220,9 +275,19 @@ body.dark li button:hover {
     gap: 8px;
   }
   
-  .todo-input input {
+  .todo-input input[type="text"] {
     padding: 12px;
     font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  .datetime-inputs {
+    justify-content: space-between;
+  }
+  
+  .datetime-inputs input {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
   }
   
   .todo-input button {

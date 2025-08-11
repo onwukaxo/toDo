@@ -2,11 +2,19 @@
 document.addEventListener('DOMContentLoaded', function() {
   // Select elements
   const taskInput = document.getElementById("task-input");
+  const taskDate = document.getElementById("task-date");
+  const taskTime = document.getElementById("task-time");
   const addTaskBtn = document.getElementById("add-task");
   const taskList = document.getElementById("task-list");
   const clearAllBtn = document.getElementById("clear-all");
   const emptyMessage = document.getElementById("empty-message");
   const themeToggle = document.getElementById("theme-toggle");
+
+  // Check if all elements exist
+  if (!taskInput || !addTaskBtn || !taskList || !clearAllBtn || !emptyMessage || !themeToggle || !taskDate || !taskTime) {
+    console.error("Some DOM elements are missing");
+    return;
+  }
 
   // Load tasks from localStorage
   let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
@@ -50,9 +58,28 @@ document.addEventListener('DOMContentLoaded', function() {
     filteredTasks.forEach((task) => {
       const taskIndex = tasks.indexOf(task);
       const li = document.createElement("li");
-      li.className = task.completed ? "completed" : "";
+      
+      // Check if task is overdue
+      let isOverdue = false;
+      let dueDateText = '';
+      
+      if (task.date) {
+        const taskDate = new Date(task.date + (task.time ? `T${task.time}` : 'T23:59'));
+        const now = new Date();
+        isOverdue = !task.completed && taskDate < now;
+        
+        dueDateText = `📅 ${task.date}`;
+        if (task.time) {
+          dueDateText += ` ⏰ ${task.time}`;
+        }
+      }
+      
+      li.className = task.completed ? "completed" : (isOverdue ? "overdue" : "");
       li.innerHTML = `
-        <span>${task.text}</span>
+        <div class="task-content">
+          <span class="task-text">${task.text}</span>
+          ${dueDateText ? `<small class="due-date">${dueDateText}</small>` : ''}
+        </div>
         <div>
           <button class="complete-btn">✔</button>
           <button class="delete-btn">❌</button>
@@ -86,10 +113,19 @@ document.addEventListener('DOMContentLoaded', function() {
   addTaskBtn.addEventListener("click", () => {
     const text = taskInput.value.trim();
     if (text !== "") {
-      tasks.push({ text, completed: false });
+      const newTask = { 
+        text, 
+        completed: false,
+        date: taskDate.value || null,
+        time: taskTime.value || null,
+        createdAt: new Date().toISOString()
+      };
+      tasks.push(newTask);
       saveTasks();
       renderTasks();
       taskInput.value = "";
+      taskDate.value = "";
+      taskTime.value = "";
     }
   });
 
